@@ -1,15 +1,18 @@
 package com.willyam.motionbladeserverspring.servant;
 
+import lombok.Getter;
+
 import java.util.HashMap;
 
+@Getter
 class Weapon{
-    WeaponType weaponType;
-    Grip grip;
-    DamageType damageType;
-    int attackAttemptBuff;
-    int defenseAttemptBuff;
-    int movementBuff;
-    int reach;
+    private final WeaponType weaponType;
+    private final Grip grip;
+    private final DamageType damageType;
+    private final int attackAttemptBuff;
+    private final int defenseAttemptBuff;
+    private final int movementBuff;
+    private final int reach;
     HashMap<ArmorType, Integer> damageAgainst;
     Weapon(WeaponType weaponType){
         this.damageAgainst = new HashMap<>();
