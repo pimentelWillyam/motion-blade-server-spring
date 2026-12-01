@@ -78,8 +78,37 @@ public class Servant {
         return AttackAttemptResult.HIT;
     }
 
-    private int getAttackAttempt(){
-        return this.attributes.getAgility() + this.dice.nextInt(20);
+    public AttackCommand attack(Servant target){
+        AttackCommand attackCommand = new AttackCommand(this.name, target.name);
+        attackCommand.setAttackAttemptValue(this.getAttackAttempt());
+        attackCommand.setDefenseMethod(target.getDefenseMethod());
+        attackCommand.setDefenseAttemptValue(target.getDefenseToAttackAttempt(attackCommand.getDefenseMethod()));
+        attackCommand.setDefenseMethod(target.getDefenseMethod());
+        attackCommand.setAttackAttemptResult(this.attackAttempt(target, attackCommand.getAttackAttemptValue(), attackCommand.getDefenseAttemptValue(), attackCommand.getDefenseMethod()));
+        switch (attackCommand.getAttackAttemptResult()) {
+            case MISS, BLOCK:
+                attackCommand.setTargetAlive(true);
+                return attackCommand;
+
+            case CRITICAL_BLOCK, CRITICAL_MISS:
+                //TODO
+                attackCommand.setTargetAlive(true);
+                return attackCommand;
+
+            case HIT:
+                attackCommand.setWeaponDamageType(this.weapon.getDamageType());
+                attackCommand.setTargetArmorType(target.armor.getArmorType());
+                attackCommand.setAttackStrength(this.getAttackStrength(attackCommand.getTargetArmorType()));
+                attackCommand.setDefenseStrength(target.getDefenseStrength());
+                attackCommand.setDamage(attackCommand.getAttackStrength() - attackCommand.getDefenseStrength());
+                target.takeDamage(attackCommand.getDamage());
+                attackCommand.setTargetAlive(target.isAlive);
+                return attackCommand;
+            //TODO CRITICAL HIT DAMAGE
+
+            default:
+                throw new Error("INVALID ATTACK ATTEMPT");
+        }
     }
 
     private int getDefenseToAttackAttempt(){
