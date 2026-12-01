@@ -17,5 +17,14 @@ class Attributes{
         this.technique = technique;
         this.agility = agility;
     }
+    void add(AttributeType attributeType, int value){
+        switch (attributeType){
+            case FORTITUDE -> this.fortitude += value;
+            case STRENGTH -> this.strength += value;
+            case TECHNIQUE -> this.technique += value;
+            case AGILITY -> this.agility += value;
+            default -> throw new Error("INVALID ATTRIBUTE TYPE");
+        }
+    }
 }
 
