@@ -36,5 +36,10 @@ class Attributes{
             default -> throw new Error("INVALID ATTRIBUTE TYPE");
         }
     }
+
+    int getSum(){
+        return this.fortitude + this.strength + this.technique + this.agility;
+    }
+
 }
 
