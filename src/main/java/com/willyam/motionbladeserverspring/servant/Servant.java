@@ -116,7 +116,7 @@ public class Servant {
             return this.attributes.getStrength() + this.dice.nextInt(10) + weapon.damageAgainst.get(armorType);
     }
 
-    private int getShieldValue() {
+    private int getDefenseStrength() {
         return this.attributes.getFortitude() + this.dice.nextInt(10);
     }
 
