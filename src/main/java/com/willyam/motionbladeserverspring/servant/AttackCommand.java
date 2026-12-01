@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Setter
 @Getter
-class AttackCommand {
+public class AttackCommand {
     private final String attackerName;
     private final String targetName;
     private int attackAttemptValue;
