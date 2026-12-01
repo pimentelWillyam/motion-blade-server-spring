@@ -1,14 +1,16 @@
 package com.willyam.motionbladeserverspring.servant;
-
 import java.util.Random;
 
 public class Servant {
-    String name;
-    Attributes attributes;
-    Weapon weapon;
-    ArmorType armor;
-    int specialPoints;
-    int movementPoints;
+    private boolean isAlive;
+    private String name;
+    private Attributes attributes;
+    private Weapon weapon;
+    private Armor armor;
+    private Profession fatherProfession;
+    private Profession profession;
+    private int specialPoints;
+    private int movementPoints;
     private final Random dice;
     Servant(String name){
         this.name = name;
