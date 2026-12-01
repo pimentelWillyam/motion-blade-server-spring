@@ -12,11 +12,12 @@ public class Servant {
     private int specialPoints;
     private int movementPoints;
     private final Random dice;
-    Servant(String name){
+    Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType, ArmorType armorType){
+        this.isAlive = true;
         this.name = name;
+        this.fatherProfession = fatherProfession;
+        this.profession = profession;
         this.attributes = new Attributes(0,0,0,0);
-        this.weapon = new Weapon(WeaponType.UNARMED);
-        this.armor = ArmorType.CLOTH;
         this.dice = new Random();
 
     }
