@@ -1,6 +1,6 @@
 package com.willyam.motionbladeserverspring.servant;
 
-enum ArmorType{
+public enum ArmorType{
     CLOTH,
     LEATHER,
     CHAINMAIL,
