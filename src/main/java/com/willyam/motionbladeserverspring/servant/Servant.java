@@ -112,7 +112,7 @@ public class Servant {
     }
 
 
-    private int getAttackerDamageValue(ArmorType armorType){
+    private int getAttackStrength(ArmorType armorType){
             return this.attributes.getStrength() + this.dice.nextInt(10) + weapon.damageAgainst.get(armorType);
     }
 
