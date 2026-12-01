@@ -62,7 +62,7 @@ public class Servant {
 
     private AttackAttemptResult attackAttempt(Servant target, int attackerAttackAttemptValue, int targetDefenseAttemptValue, DefenseMethod defenseMethod) {
         if (targetDefenseAttemptValue >= attackerAttackAttemptValue && attackerAttackAttemptValue*2 <= targetDefenseAttemptValue){
-            return switch (this.getDefenseMethod()){
+            return switch (target.getDefenseMethod()){
                 case BLOCK -> AttackAttemptResult.CRITICAL_BLOCK;
                 case DODGE -> AttackAttemptResult.CRITICAL_MISS;
                 default -> throw new IllegalStateException("Unexpected value: " + this.getDefenseMethod());
