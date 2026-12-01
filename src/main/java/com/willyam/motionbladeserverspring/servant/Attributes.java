@@ -4,7 +4,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Getter
-@Setter
 class Attributes{
     private int fortitude;
     private int strength;
