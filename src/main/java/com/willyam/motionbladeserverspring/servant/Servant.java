@@ -12,7 +12,8 @@ public class Servant {
     private int specialPoints;
     private int movementPoints;
     private final Random dice;
-    Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType, ArmorType armorType){
+
+    public Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType, ArmorType armorType){
         this.isAlive = true;
         this.name = name;
         this.fatherProfession = fatherProfession;
