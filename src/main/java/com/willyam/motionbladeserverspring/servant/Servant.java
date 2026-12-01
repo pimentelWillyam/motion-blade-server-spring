@@ -35,6 +35,8 @@ public class Servant {
         this.weapon = new Weapon(weaponType);
         this.armor = new Armor(armorType);
         this.dice = new Random();
+    }
+
 
     }
 
