@@ -61,7 +61,22 @@ public class Servant {
         }
     }
 
+    void takeDamage(int damage){
+        if (damage >= this.attributes.getSum()) this.attributes.setAllNegative(); this.isAlive = false;
+
+        int fortitude = this.attributes.getFortitude(), strength = this.attributes.getStrength(), technique = this.attributes.getTechnique(), agility = this.attributes.getAgility();
+
+        if (fortitude > 0 && fortitude >= damage) this.attributes.remove(AttributeType.FORTITUDE, damage); return;
+        if (fortitude > 0) this.attributes.remove(AttributeType.FORTITUDE, damage); damage -= fortitude;
+        if (strength > 0 && strength >= damage) this.attributes.remove(AttributeType.STRENGTH, damage); return;
+        if (strength > 0) this.attributes.remove(AttributeType.STRENGTH, damage); damage -= strength;
+        if (technique > 0 && technique >= damage) this.attributes.remove(AttributeType.TECHNIQUE, damage); return;
+        if (technique > 0) this.attributes.remove(AttributeType.TECHNIQUE, damage); damage-= technique;
+        if (agility >0 && agility>=damage) this.attributes.remove(AttributeType.AGILITY, damage); damage-= agility;
+        if (agility > 0) this.attributes.remove(AttributeType.AGILITY, damage); damage -= agility;
+
     }
+
 
 
     private AttackAttemptResult attackAttempt(Servant target, int attackerAttackAttemptValue, int targetDefenseAttemptValue, DefenseMethod defenseMethod) {
