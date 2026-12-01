@@ -15,7 +15,7 @@ public class AttackCommand {
     private int attackStrength;
     private int defenseStrength;
     private DamageType weaponDamageType;
-    private ArmorType armorType;
+    private ArmorType targetArmorType;
     private int damage;
     private boolean isTargetAlive;
 
