@@ -26,5 +26,15 @@ class Attributes{
             default -> throw new Error("INVALID ATTRIBUTE TYPE");
         }
     }
+
+    int remove(AttributeType attributeType, int value){
+        switch (attributeType){
+            case FORTITUDE -> this.fortitude -= value; return
+            case STRENGTH -> this.strength -= value;
+            case TECHNIQUE -> this.technique -= value;
+            case AGILITY -> this.agility -= value;
+            default -> throw new Error("INVALID ATTRIBUTE TYPE");
+        }
+    }
 }
 
