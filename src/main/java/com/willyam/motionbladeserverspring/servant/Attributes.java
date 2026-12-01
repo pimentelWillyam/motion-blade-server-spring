@@ -26,9 +26,9 @@ class Attributes{
         }
     }
 
-    int remove(AttributeType attributeType, int value){
+    void remove(AttributeType attributeType, int value){
         switch (attributeType){
-            case FORTITUDE -> this.fortitude -= value; return
+            case FORTITUDE -> this.fortitude -= value;
             case STRENGTH -> this.strength -= value;
             case TECHNIQUE -> this.technique -= value;
             case AGILITY -> this.agility -= value;
