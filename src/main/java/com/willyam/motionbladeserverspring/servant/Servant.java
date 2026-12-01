@@ -18,6 +18,20 @@ public class Servant {
         this.fatherProfession = fatherProfession;
         this.profession = profession;
         this.attributes = new Attributes(0,0,0,0);
+        switch (fatherProfession){
+            case THIEF -> this.attributes.add(AttributeType.AGILITY, 2);
+            case SOLIDER -> this.attributes.add(AttributeType.FORTITUDE, 2);
+            case BARBARIAN -> this.attributes.add(AttributeType.STRENGTH, 2);
+            case BLACKSMITH -> this.attributes.add(AttributeType.TECHNIQUE, 2);
+            default -> throw new Error("INVALID FATHER PROFESSION");
+        }
+        switch (profession) {
+            case THIEF -> this.attributes.add(AttributeType.AGILITY, 2);
+            case SOLIDER -> this.attributes.add(AttributeType.FORTITUDE, 2);
+            case BARBARIAN -> this.attributes.add(AttributeType.STRENGTH, 2);
+            case BLACKSMITH -> this.attributes.add(AttributeType.TECHNIQUE, 2);
+            default -> throw new Error("INVALID PROFESSION");
+        }
         this.dice = new Random();
 
     }
