@@ -61,12 +61,6 @@ public class Servant {
         }
     }
 
-    AttackResult attack(Servant target){
-        int attackAttemptValue = this.getAttackAttempt(), defenseAttemptValue = target.getDefenseToAttackAttempt();
-        DefenseMethod defenseMethod = target.getDefenseMethod();
-        AttackAttemptResult attackAttemptResult = this.attackAttempt(target, this.getAttackAttempt(),
-                target.getDefenseToAttackAttempt(), defenseMethod);
-        return new AttackResult(attackAttemptResult, target.getDefenseMethod());
     }
 
 
