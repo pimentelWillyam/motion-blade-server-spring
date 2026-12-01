@@ -41,5 +41,8 @@ class Attributes{
         return this.fortitude + this.strength + this.technique + this.agility;
     }
 
+    void setAllNegative(){
+        this.fortitude = -1; this.strength = -1; this.technique = -1; this.agility = -1;
+    }
 }
 
