@@ -110,6 +110,10 @@ public class Servant {
         if (this.attributes.getAgility() > this.attributes.getTechnique()) return DefenseMethod.DODGE;
         return DefenseMethod.BLOCK;
     }
+
+    private int getAttackerDamageValue(ArmorType armorType){
+            return this.attributes.getStrength() + this.dice.nextInt(10) + weapon.damageAgainst.get(armorType);
+    }
 }
 
 
