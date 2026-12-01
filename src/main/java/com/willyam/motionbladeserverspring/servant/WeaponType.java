@@ -1,6 +1,6 @@
 package com.willyam.motionbladeserverspring.servant;
 
-enum WeaponType {
+public enum WeaponType {
     UNARMED,
     DAGGER,
     SWORD,
