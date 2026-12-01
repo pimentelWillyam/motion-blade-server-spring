@@ -48,6 +48,17 @@ public class Servant {
     }
 
 
+    private int getDefenseToAttackAttempt(DefenseMethod defenseMethod){
+        switch (defenseMethod){
+            case DODGE -> {
+                return this.attributes.getAgility() + this.dice.nextInt(20);
+            }
+            case BLOCK -> {
+                return this.attributes.getTechnique() + this.dice.nextInt(20);
+            }
+            default -> throw new Error("INVALID DEFENSE METHOD");
+        }
+    }
 
     private AttackAttemptResult attackAttempt(Servant target, int attackerAttackAttemptValue, int targetDefenseAttemptValue, DefenseMethod defenseMethod) {
         if (targetDefenseAttemptValue >= attackerAttackAttemptValue && attackerAttackAttemptValue*2 <= targetDefenseAttemptValue){
