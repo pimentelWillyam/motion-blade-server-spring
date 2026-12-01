@@ -35,7 +35,7 @@ class Armor {
                 this.movementBuff = -3;
                 return;
             default:
-                throw new Exception("INVALID ARMOR TYPE")
+                throw new Error("INVALID ARMOR TYPE");
         }
     }
 
