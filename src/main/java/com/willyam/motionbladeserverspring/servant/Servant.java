@@ -3,12 +3,12 @@ import java.util.Random;
 
 public class Servant {
     private boolean isAlive;
-    private String name;
-    private Attributes attributes;
-    private Weapon weapon;
-    private Armor armor;
-    private Profession fatherProfession;
-    private Profession profession;
+    private final String name;
+    private final Attributes attributes;
+    private final Weapon weapon;
+    private final Armor armor;
+    private final Profession fatherProfession;
+    private final Profession profession;
     private int specialPoints;
     private int movementPoints;
     private final Random dice;
