@@ -1,8 +1,10 @@
 package com.willyam.motionbladeserverspring.servant;
 
+import lombok.Getter;
 import lombok.Setter;
 
 @Setter
+@Getter
 class AttackCommand {
     private final String attackerName;
     private final String targetName;
@@ -14,9 +16,8 @@ class AttackCommand {
     private int defenseStrength;
     private DamageType weaponDamageType;
     private ArmorType armorType;
-
-    int damage;
-
+    private int damage;
+    private boolean isTargetAlive;
 
     AttackCommand(String attackerName, String targetName){
         this.attackerName = attackerName; this.targetName = targetName;
