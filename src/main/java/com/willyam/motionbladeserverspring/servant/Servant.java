@@ -32,6 +32,8 @@ public class Servant {
             case BLACKSMITH -> this.attributes.add(AttributeType.TECHNIQUE, 2);
             default -> throw new Error("INVALID PROFESSION");
         }
+        this.weapon = new Weapon(weaponType);
+        this.armor = new Armor(armorType);
         this.dice = new Random();
 
     }
