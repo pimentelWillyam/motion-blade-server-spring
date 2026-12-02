@@ -1,10 +1,9 @@
-package com.willyam.motionbladeserverspring.servant;
+package com.willyam.motionbladeserverspring.servant.domain;
 
 import lombok.Getter;
-import lombok.Setter;
 
 @Getter
-class Armor {
+public class Armor {
     private final ArmorType armorType;
     private final int attackAttemptBuff;
     private final int defenseAttemptBuff;

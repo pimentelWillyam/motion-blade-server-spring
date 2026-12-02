@@ -1,4 +1,4 @@
-package com.willyam.motionbladeserverspring.servant;
+package com.willyam.motionbladeserverspring.servant.domain;
 
 public enum Profession {
     THIEF,

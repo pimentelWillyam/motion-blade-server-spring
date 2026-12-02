@@ -1,10 +1,9 @@
-package com.willyam.motionbladeserverspring.servant;
+package com.willyam.motionbladeserverspring.servant.domain;
 
 import lombok.Getter;
-import lombok.Setter;
 
 @Getter
-class Attributes{
+public class Attributes{
     private int fortitude;
     private int strength;
     private int technique;

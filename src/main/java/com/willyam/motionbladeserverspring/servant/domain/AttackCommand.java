@@ -1,4 +1,4 @@
-package com.willyam.motionbladeserverspring.servant;
+package com.willyam.motionbladeserverspring.servant.domain;
 
 import lombok.Getter;
 import lombok.Setter;
