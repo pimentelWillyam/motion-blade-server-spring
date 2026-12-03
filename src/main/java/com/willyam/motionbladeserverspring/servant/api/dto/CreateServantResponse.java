@@ -7,13 +7,14 @@ import com.willyam.motionbladeserverspring.servant.domain.WeaponType;
 
 import java.util.UUID;
 
-public record CreateServantResponse() {
-    static UUID id;
-    static String name;
-    static Profession fatherProfession;
-    static Profession profession;
-    static ArmorType armorType;
-    static WeaponType weaponType;
-    static Attributes attributes;
-
-}
+public record CreateServantResponse(
+        UUID id,
+        String name,
+        Profession fatherProfession,
+        Profession profession,
+        ArmorType armorType,
+        WeaponType weaponType,
+        Attributes attributes,
+        int specialPoints,
+        int movementPoints
+) {}
