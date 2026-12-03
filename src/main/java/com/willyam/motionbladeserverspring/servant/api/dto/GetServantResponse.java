@@ -5,11 +5,10 @@ import com.willyam.motionbladeserverspring.servant.domain.Attributes;
 import com.willyam.motionbladeserverspring.servant.domain.Profession;
 import com.willyam.motionbladeserverspring.servant.domain.WeaponType;
 
-public record GetServantResponse() {
-    static String name;
-    static Profession fatherProfession;
-    static Profession profession;
-    static Attributes attributes;
-    static WeaponType weaponType;
-    static ArmorType armorType;
-}
+public record GetServantResponse(
+    String name,
+    Profession fatherProfession,
+    Profession profession,
+    Attributes attributes,
+    WeaponType weaponType,
+    ArmorType armorType
