@@ -1,19 +1,39 @@
 package com.willyam.motionbladeserverspring.servant.domain;
-import java.util.Random;
+import jakarta.annotation.Nullable;
+import jakarta.persistence.*;
+import lombok.Getter;
 
+import java.util.Random;
+import java.util.UUID;
+
+@Entity
+@Table(name = "servants")
 public class Servant {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    UUID id;
+    @Column(nullable = false)
     private boolean isAlive;
-    private final String name;
-    private final Attributes attributes;
-    private final Weapon weapon;
-    private final Armor armor;
-    private final Profession fatherProfession;
-    private final Profession profession;
+    @Column(nullable = false, unique = true)
+    private String name;
+    @Column(nullable = false)
+    private Attributes attributes;
+    @Enumerated(EnumType.STRING)
+    private WeaponType weaponType;
+    @Enumerated(EnumType.STRING)
+    private ArmorType armorType;
+    @Enumerated(EnumType.STRING)
+    private Profession fatherProfession;
+    @Enumerated(EnumType.STRING)
+    private Profession profession;
+    @Column(nullable = false)
     private int specialPoints;
+    @Column(nullable = false)
     private int movementPoints;
-    private final Random dice;
+    private  Random dice;
 
     public Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType, ArmorType armorType){
+        this.id = UUID.randomUUID();
         this.isAlive = true;
         this.name = name;
         this.fatherProfession = fatherProfession;
