@@ -12,3 +12,4 @@ public record GetServantResponse(
     Attributes attributes,
     WeaponType weaponType,
     ArmorType armorType
+) {}
