@@ -8,8 +8,4 @@ import java.util.UUID;
 
 public interface ServantRepository extends JpaRepository<Servant, UUID> {
     Optional<Servant> findByName(String name);
-
-    boolean existsByName(String name);
-
-    //TODO
 }
