@@ -18,8 +18,8 @@ public class ServantService {
     GetServantResponse getServant(UUID id){
         // TODO
         //mock
-        GetServantResponse getServantResponse = new GetServantResponse("A", "A", "", "", "");
-        return getServantResponse;
+        return new GetServantResponse("A", Profession.BARBARIAN, Profession.BARBARIAN,
+                new Attributes(0,0,0,0), WeaponType.SWORD, ArmorType.CLOTH);
     }
 
     UpdateServantResponse updateServant(UUID id, UpdateServantRequest request){
