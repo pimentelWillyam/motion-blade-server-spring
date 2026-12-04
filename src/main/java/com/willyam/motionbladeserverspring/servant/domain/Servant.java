@@ -34,7 +34,8 @@ public class Servant {
     private int movementPoints;
     private final Random dice;
 
-    public Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType, ArmorType armorType){
+    public Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType,
+       ArmorType armorType){
         this.id = UUID.randomUUID();
         this.isAlive = true;
         this.name = name;
@@ -55,8 +56,8 @@ public class Servant {
             case BLACKSMITH -> this.attributes.add(AttributeType.TECHNIQUE, 2);
             default -> throw new Error("INVALID PROFESSION");
         }
-        this.weapon = new Weapon(weaponType);
-        this.armor = new Armor(armorType);
+        this.armorType = armorType;
+        this.weaponType = weaponType;
         this.dice = new Random();
     }
 
