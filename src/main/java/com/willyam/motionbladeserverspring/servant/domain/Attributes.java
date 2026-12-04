@@ -9,7 +9,7 @@ public class Attributes{
     private int technique;
     private int agility;
 
-    Attributes(int fortitude, int strength, int technique, int agility){
+    public Attributes(int fortitude, int strength, int technique, int agility){
         this.fortitude = fortitude;
         this.strength = strength;
         this.technique = technique;
