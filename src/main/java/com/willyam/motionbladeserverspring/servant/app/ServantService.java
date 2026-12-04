@@ -12,7 +12,7 @@ public class ServantService {
         //TODO store servant on the db
         return new CreateServantResponse(createdServant.getId(), createdServant.getName(),
                 createdServant.getFatherProfession(), createdServant.getProfession(),
-                createdServant.getArmor().getArmorType(), createdServant.getWeapon().getWeaponType());
+                createdServant.getArmorType(), createdServant.getWeaponType());
     }
 
     GetServantResponse getServant(UUID id){
