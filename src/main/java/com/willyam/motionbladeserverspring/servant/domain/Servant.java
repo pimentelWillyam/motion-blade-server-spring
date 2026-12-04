@@ -119,7 +119,7 @@ public class Servant {
                 return attackCommand;
 
             case HIT:
-                attackCommand.setWeaponDamageType(this.weapon.getDamageType());
+                attackCommand.setWeaponDamageType(this.weaponType);
                 attackCommand.setTargetArmorType(target.armor.getArmorType());
                 attackCommand.setAttackStrength(this.getAttackStrength(attackCommand.getTargetArmorType()));
                 attackCommand.setDefenseStrength(target.getDefenseStrength());
