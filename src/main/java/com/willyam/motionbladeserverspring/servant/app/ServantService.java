@@ -25,6 +25,12 @@ public class ServantService {
     UpdateServantResponse updateServant(UUID id, UpdateServantRequest request){
         // TODO SERVANT REPO
         // REPO
-        return new UpdateServantResponse()
+        return new UpdateServantResponse("", Profession.BARBARIAN, Profession.BARBARIAN,
+                new Attributes(0,0,0,0),  WeaponType.SWORD, ArmorType.CLOTH,
+                0, 0);
+    }
+
+    DeleteServantResponse deleteServant(UUID id){
+        return new DeleteServantResponse("", id);
     }
 }
