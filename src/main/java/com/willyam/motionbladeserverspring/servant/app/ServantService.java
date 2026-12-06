@@ -6,7 +6,6 @@ import com.willyam.motionbladeserverspring.servant.domain.*;
 import java.util.UUID;
 
 public class ServantService {
-    CreateServantResponse createServant(CreateServantRequest request){
     public CreateServantResponse createServant(CreateServantRequest request){
         Servant createdServant = new Servant(request.name(), request.fatherProfession(),
                 request.profession(), request.weaponType(), request.armorType());
