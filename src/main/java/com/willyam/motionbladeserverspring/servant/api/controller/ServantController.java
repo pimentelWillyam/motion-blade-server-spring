@@ -25,6 +25,8 @@ public class ServantController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.ACCEPTED)
-    ServantResponse
+    GetServantResponse get(@PathVariable UUID id){
+        return this.servantService.getServant(id);
+    }
 
 }
