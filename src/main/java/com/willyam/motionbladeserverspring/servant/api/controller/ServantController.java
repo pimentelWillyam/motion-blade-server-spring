@@ -34,4 +34,11 @@ public class ServantController {
     UpdateServantResponse update(@PathVariable UUID id, UpdateServantRequest request){
         return this.servantService.updateServant(id, request);
     }
+
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    DeleteServantResponse delete(@PathVariable UUID id){
+        return this.servantService.deleteServant(id);
+    }
+
 }
