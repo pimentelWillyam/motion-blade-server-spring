@@ -29,4 +29,9 @@ public class ServantController {
         return this.servantService.getServant(id);
     }
 
+    @PatchMapping
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    UpdateServantResponse update(@PathVariable UUID id, UpdateServantRequest request){
+        return this.servantService.updateServant(id, request);
+    }
 }
