@@ -1,6 +1,5 @@
 package com.willyam.motionbladeserverspring;
 
-import com.willyam.motionbladeserverspring.servant.*;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import tools.jackson.databind.ObjectMapper;
