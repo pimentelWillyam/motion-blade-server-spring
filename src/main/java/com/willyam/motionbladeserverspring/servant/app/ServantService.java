@@ -7,6 +7,7 @@ import java.util.UUID;
 
 public class ServantService {
     CreateServantResponse createServant(CreateServantRequest request){
+    public CreateServantResponse createServant(CreateServantRequest request){
         Servant createdServant = new Servant(request.name(), request.fatherProfession(),
                 request.profession(), request.weaponType(), request.armorType());
         //TODO store servant on the db
@@ -15,14 +16,14 @@ public class ServantService {
                 createdServant.getArmorType(), createdServant.getWeaponType());
     }
 
-    GetServantResponse getServant(UUID id){
+    public GetServantResponse getServant(UUID id){
         // TODO
         //mock
         return new GetServantResponse("A", Profession.BARBARIAN, Profession.BARBARIAN,
                 new Attributes(0,0,0,0), WeaponType.SWORD, ArmorType.CLOTH);
     }
 
-    UpdateServantResponse updateServant(UUID id, UpdateServantRequest request){
+    public UpdateServantResponse updateServant(UUID id, UpdateServantRequest request){
         // TODO SERVANT REPO
         // REPO
         return new UpdateServantResponse("", Profession.BARBARIAN, Profession.BARBARIAN,
@@ -30,7 +31,7 @@ public class ServantService {
                 0, 0);
     }
 
-    DeleteServantResponse deleteServant(UUID id){
+    public DeleteServantResponse deleteServant(UUID id){
         return new DeleteServantResponse("", id);
     }
 }
