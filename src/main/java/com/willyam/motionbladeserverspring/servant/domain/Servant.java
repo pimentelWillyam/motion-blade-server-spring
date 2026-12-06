@@ -1,8 +1,6 @@
 package com.willyam.motionbladeserverspring.servant.domain;
-import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.Random;
 import java.util.UUID;
@@ -83,19 +81,17 @@ public class Servant {
         }
     }
 
-    private AttackAttemptResult attackAttempt(Servant target, int attackerAttackAttemptValue, int targetDefenseAttemptValue, DefenseMethod defenseMethod) {
+    private AttackAttemptResult attackAttempt(int attackerAttackAttemptValue, int targetDefenseAttemptValue, DefenseMethod defenseMethod) {
         if (targetDefenseAttemptValue >= attackerAttackAttemptValue && attackerAttackAttemptValue*2 <= targetDefenseAttemptValue){
-            return switch (target.getDefenseMethod()){
+            return switch (defenseMethod){
                 case BLOCK -> AttackAttemptResult.CRITICAL_BLOCK;
                 case DODGE -> AttackAttemptResult.CRITICAL_MISS;
-                default -> throw new IllegalStateException("Unexpected value: " + this.getDefenseMethod());
             };
         }
         if (targetDefenseAttemptValue >= attackerAttackAttemptValue){
             return switch (this.getDefenseMethod()){
                 case BLOCK -> AttackAttemptResult.BLOCK;
                 case DODGE -> AttackAttemptResult.MISS;
-                default -> throw new IllegalStateException("Unexpected value: " + this.getDefenseMethod());
             };
         }
         return AttackAttemptResult.HIT;
@@ -107,7 +103,7 @@ public class Servant {
         attackCommand.setDefenseMethod(target.getDefenseMethod());
         attackCommand.setDefenseAttemptValue(target.getDefenseToAttackAttempt(attackCommand.getDefenseMethod()));
         attackCommand.setDefenseMethod(target.getDefenseMethod());
-        attackCommand.setAttackAttemptResult(this.attackAttempt(target, attackCommand.getAttackAttemptValue(), attackCommand.getDefenseAttemptValue(), attackCommand.getDefenseMethod()));
+        attackCommand.setAttackAttemptResult(this.attackAttempt(attackCommand.getAttackAttemptValue(), attackCommand.getDefenseAttemptValue(), attackCommand.getDefenseMethod()));
         switch (attackCommand.getAttackAttemptResult()) {
             case MISS, BLOCK:
                 attackCommand.setTargetAlive(true);
@@ -119,8 +115,8 @@ public class Servant {
                 return attackCommand;
 
             case HIT:
-                attackCommand.setWeaponDamageType(this.weaponType);
-                attackCommand.setTargetArmorType(target.armor.getArmorType());
+                attackCommand.setWeaponDamageType(this.weaponType.getDamageType());
+                attackCommand.setTargetArmorType(target.armorType);
                 attackCommand.setAttackStrength(this.getAttackStrength(attackCommand.getTargetArmorType()));
                 attackCommand.setDefenseStrength(target.getDefenseStrength());
                 attackCommand.setDamage(attackCommand.getAttackStrength() - attackCommand.getDefenseStrength());
@@ -136,7 +132,7 @@ public class Servant {
 
 
     private int getAttackStrength(ArmorType armorType){
-            return this.attributes.getStrength() + this.dice.nextInt(10) + weapon.damageAgainst.get(armorType);
+            return this.attributes.getStrength() + this.dice.nextInt(10) + this.weaponType.getDamageAgainst().get(armorType);
     }
 
     private int getDefenseStrength() {
