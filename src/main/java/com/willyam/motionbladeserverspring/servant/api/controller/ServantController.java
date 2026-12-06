@@ -20,7 +20,7 @@ public class ServantController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     CreateServantResponse create(@Valid @RequestBody CreateServantRequest request){
-        return this.servantService.create(request);
+        return this.servantService.createServant(request);
     }
 
     @GetMapping
