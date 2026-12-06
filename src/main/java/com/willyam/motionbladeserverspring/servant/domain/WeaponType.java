@@ -1,7 +1,10 @@
 package com.willyam.motionbladeserverspring.servant.domain;
 
+import lombok.Getter;
+
 import java.util.HashMap;
 
+@Getter
 public enum WeaponType {
     UNARMED(Grip.ONE_HANDED, DamageType.BLUNT,0, 0, 0, 0,
             0, 0, 0, 0),
