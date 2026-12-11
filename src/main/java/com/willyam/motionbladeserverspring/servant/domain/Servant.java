@@ -16,7 +16,7 @@ public class Servant {
     private boolean isAlive;
     @Column(nullable = false, unique = true)
     private final String name;
-    @Column(nullable = false)
+    @Embedded
     private final Attributes attributes;
     @Enumerated(EnumType.STRING)
     private final WeaponType weaponType;
