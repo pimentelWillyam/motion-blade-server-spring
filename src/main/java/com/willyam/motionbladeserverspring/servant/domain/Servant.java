@@ -30,6 +30,7 @@ public class Servant {
     private int specialPoints;
     @Column(nullable = false)
     private int movementPoints;
+    @Transient
     private final Random dice;
 
     public Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType,
