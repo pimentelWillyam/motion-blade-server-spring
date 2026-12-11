@@ -33,6 +33,10 @@ public class Servant {
     @Transient
     private final Random dice;
 
+
+    //TODO
+
+
     public Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType,
        ArmorType armorType){
         this.id = UUID.randomUUID();
