@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/health")
 public class HealthController {
     @GetMapping
-    @ResponseStatus(HttpStatus.ACCEPTED)
+    @ResponseStatus(HttpStatus.OK)
     @ResponseBody
     public HealthResponse health() {
         return new HealthResponse(HEALTH_STATUS.ONLINE, "ok");
