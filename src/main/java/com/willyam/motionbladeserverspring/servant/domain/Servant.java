@@ -39,7 +39,6 @@ public class Servant {
 
     public Servant(String name, Profession fatherProfession, Profession profession, WeaponType weaponType,
        ArmorType armorType){
-        this.id = UUID.randomUUID();
         this.isAlive = true;
         this.name = name;
         this.fatherProfession = fatherProfession;
