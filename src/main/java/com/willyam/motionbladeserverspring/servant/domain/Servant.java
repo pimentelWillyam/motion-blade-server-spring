@@ -12,7 +12,7 @@ public class Servant {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     UUID id;
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private boolean isAlive;
     @Column(nullable = false, unique = true)
     private final String name;
