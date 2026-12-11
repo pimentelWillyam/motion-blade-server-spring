@@ -1,3 +1,15 @@
 spring:
   application:
     name: motion-blade-server-spring
+  datasource:
+    url: jdbc:postgresql://localhost:5432/motion-blade
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+      open-in-view: false
