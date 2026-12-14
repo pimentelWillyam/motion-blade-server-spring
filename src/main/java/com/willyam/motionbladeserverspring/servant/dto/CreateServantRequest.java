@@ -1,4 +1,4 @@
-package com.willyam.motionbladeserverspring.servant.api.dto;
+package com.willyam.motionbladeserverspring.servant.dto;
 
 import com.willyam.motionbladeserverspring.servant.domain.*;
 import jakarta.validation.Valid;

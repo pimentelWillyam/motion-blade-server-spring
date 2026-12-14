@@ -1,4 +1,4 @@
-package com.willyam.motionbladeserverspring.servant.repository;
+package com.willyam.motionbladeserverspring.servant;
 
 import com.willyam.motionbladeserverspring.servant.domain.Servant;
 import org.springframework.data.jpa.repository.JpaRepository;

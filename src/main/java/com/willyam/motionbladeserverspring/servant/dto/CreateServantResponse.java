@@ -1,17 +1,16 @@
-package com.willyam.motionbladeserverspring.servant.api.dto;
+package com.willyam.motionbladeserverspring.servant.dto;
 
 import com.willyam.motionbladeserverspring.servant.domain.ArmorType;
-import com.willyam.motionbladeserverspring.servant.domain.Attributes;
 import com.willyam.motionbladeserverspring.servant.domain.Profession;
 import com.willyam.motionbladeserverspring.servant.domain.WeaponType;
 
-public record UpdateServantResponse(
+import java.util.UUID;
+
+public record CreateServantResponse(
+        UUID id,
         String name,
         Profession fatherProfession,
         Profession profession,
-        Attributes attributes,
-        WeaponType weaponType,
         ArmorType armorType,
-        int movementPoints,
-        int specialPoints
+        WeaponType weaponType
 ) {}

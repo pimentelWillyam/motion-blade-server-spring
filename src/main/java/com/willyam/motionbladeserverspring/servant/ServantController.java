@@ -1,13 +1,15 @@
-package com.willyam.motionbladeserverspring.servant.api.controller;
+package com.willyam.motionbladeserverspring.servant;
 
-import com.willyam.motionbladeserverspring.servant.api.dto.*;
-import com.willyam.motionbladeserverspring.servant.app.ServantService;
+import com.willyam.motionbladeserverspring.servant.dto.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
+
+@RestController
+@RequestMapping("/servants")
 public class ServantController {
     private final ServantService servantService;
 

@@ -1,7 +1,7 @@
-package com.willyam.motionbladeserverspring.servant.app;
+package com.willyam.motionbladeserverspring.servant;
 
-import com.willyam.motionbladeserverspring.servant.api.dto.*;
 import com.willyam.motionbladeserverspring.servant.domain.*;
+import com.willyam.motionbladeserverspring.servant.dto.*;
 
 import java.util.UUID;
 
