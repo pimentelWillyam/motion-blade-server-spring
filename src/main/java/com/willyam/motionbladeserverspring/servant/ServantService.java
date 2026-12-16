@@ -14,7 +14,7 @@ public class ServantService {
     public CreateServantResponse createServant(CreateServantRequest request){
         Servant createdServant = new Servant(request.name(), request.fatherProfession(),
                 request.profession(), request.weaponType(), request.armorType());
-        //TODO store servant on the db
+        this.servantRepository.save(createdServant);
         return new CreateServantResponse(createdServant.getId(), createdServant.getName(),
                 createdServant.getFatherProfession(), createdServant.getProfession(),
                 createdServant.getArmorType(), createdServant.getWeaponType());
