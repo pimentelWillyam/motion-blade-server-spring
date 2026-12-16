@@ -6,6 +6,11 @@ import com.willyam.motionbladeserverspring.servant.dto.*;
 import java.util.UUID;
 
 public class ServantService {
+
+    ServantRepository servantRepository;
+
+    ServantService(ServantRepository servantRepository){}
+
     public CreateServantResponse createServant(CreateServantRequest request){
         Servant createdServant = new Servant(request.name(), request.fatherProfession(),
                 request.profession(), request.weaponType(), request.armorType());
