@@ -7,9 +7,9 @@ import java.util.UUID;
 
 public class ServantService {
 
-    ServantRepository servantRepository;
+    private final ServantRepository servantRepository;
 
-    ServantService(ServantRepository servantRepository){}
+    ServantService(ServantRepository servantRepository){this.servantRepository = servantRepository;}
 
     public CreateServantResponse createServant(CreateServantRequest request){
         Servant createdServant = new Servant(request.name(), request.fatherProfession(),
