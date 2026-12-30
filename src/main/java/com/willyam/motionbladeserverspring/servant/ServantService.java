@@ -2,9 +2,11 @@ package com.willyam.motionbladeserverspring.servant;
 
 import com.willyam.motionbladeserverspring.servant.domain.*;
 import com.willyam.motionbladeserverspring.servant.dto.*;
+import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
+@Service
 public class ServantService {
 
     private final ServantRepository servantRepository;

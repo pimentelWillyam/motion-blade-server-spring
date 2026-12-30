@@ -1,4 +1,4 @@
-package com.willyam.motionbladeserverspring.security;
+package com.willyam.motionbladeserverspring;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,7 +13,7 @@ public class SecurityConfig {
         return http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/health", "/servants/**").permitAll()
+                        .requestMatchers("/health", "/servants", "/servants/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .build();
